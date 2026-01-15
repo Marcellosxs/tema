@@ -1,87 +1,143 @@
+/* ===== Reset de bază ===== */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
+/* ===== Fundal general ===== */
 body {
-    font-family: "Segoe UI", sans-serif;
-    background: #f4f6f8;
+    font-family: "Georgia", "Times New Roman", serif;
+    background: linear-gradient(180deg, #f3efe6, #e6dcc8);
+    color: #3b2f2f;
+    min-height: 100vh;
     display: flex;
-    height: 100vh;
+    justify-content: center;
+    align-items: center;
 }
 
-/* Sidebar */
-.sidebar {
-    width: 250px;
-    background: #1e1e2f;
-    color: white;
-    padding: 20px;
+/* ===== Container principal ===== */
+#app {
+    width: 90%;
+    max-width: 900px;
+    background: #fbf8f2;
+    border-radius: 16px;
+    padding: 25px 30px;
+    box-shadow: 
+        0 10px 25px rgba(0,0,0,0.15),
+        inset 0 0 0 2px rgba(150,120,80,0.25);
 }
 
-.sidebar h2 {
+/* ===== Header ===== */
+header h1 {
+    text-align: center;
+    font-size: 32px;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+    color: #4a2f1b;
+}
+
+/* ===== Secțiuni ===== */
+section {
     margin-bottom: 30px;
 }
 
-.sidebar button {
-    width: 100%;
-    padding: 10px;
-    background: #3949ab;
-    border: none;
-    color: white;
-    cursor: pointer;
-    border-radius: 5px;
-}
-
-.sidebar button:hover {
-    background: #5c6bc0;
-}
-
-/* Content */
-.content {
-    flex: 1;
-    padding: 25px;
-    overflow-y: auto;
-}
-
-h1 {
-    margin-bottom: 20px;
-}
-
-/* Alert UI */
-.alert {
-    background: #d32f2f;
-    color: white;
-    padding: 10px;
+section h2 {
+    font-size: 22px;
     margin-bottom: 15px;
-    border-radius: 5px;
+    border-bottom: 2px solid #c8b08a;
+    padding-bottom: 5px;
+    color: #5a3b1e;
 }
 
-.hidden {
-    display: none;
-}
-
-/* Grid */
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
-}
-
-/* Card */
-.card {
-    background: white;
-    border-radius: 8px;
+/* ===== Imagine House ===== */
+#house-image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e9ddc7;
+    border-radius: 14px;
     padding: 15px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.15);
 }
 
-.card h3 {
-    margin-bottom: 10px;
-    color: #3949ab;
+#house-image {
+    max-width: 100%;
+    max-height: 280px;
+    border-radius: 12px;
+    border: 3px solid #b89b6d;
 }
 
-.card p {
-    font-size: 14px;
-    margin-bottom: 5px;
+/* ===== Tabel ===== */
+#house-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fffdf8;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+#house-table thead {
+    background: #d6c3a1;
+}
+
+#house-table th,
+#house-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #e0d2b8;
+}
+
+#house-table th {
+    color: #4a2f1b;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+#house-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#house-table tbody tr:hover {
+    background: #f3ecdd;
+}
+
+/* ===== Buton ===== */
+#actions {
+    text-align: center;
+}
+
+#load-house-btn {
+    font-family: inherit;
+    font-size: 18px;
+    padding: 12px 28px;
+    background: linear-gradient(145deg, #7a3b1e, #9c5633);
+    color: #fff5e6;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 
+        0 5px 12px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+    transition: 
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+/* Hover & Active */
+#load-house-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 8px 18px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.35);
+    background: linear-gradient(145deg, #8b4526, #b0633a);
+}
+
+#load-house-btn:active {
+    transform: translateY(1px);
+    box-shadow: 
+        0 3px 8px rgba(0,0,0,0.3),
+        inset 0 2px 4px rgba(0,0,0,0.3);
 }

@@ -1,30 +1,30 @@
-const loadBtn = document.getElementById("loadHousesBtn");
-const housesContainer = document.getElementById("housesContainer");
-const alertBox = document.getElementById("alert");
+// Selectare elemente din DOM
+const loadHouseBtn = document.getElementById("load-house-btn");
+const houseImage = document.getElementById("house-image");
+const houseTableBody = document.querySelector("#house-table tbody");
 
-loadBtn.addEventListener("click", loadHouses);
+// Număr aproximativ de Houses în API
+const MAX_HOUSES = 444;
 
-function showError(message) {
-    console.error("UI ERROR:", message);
-    alertBox.textContent = message;
-    alertBox.classList.remove("hidden");
-}
+// Event listener
+loadHouseBtn.addEventListener("click", loadRandomHouse);
 
-function clearError() {
-    alertBox.classList.add("hidden");
-    alertBox.textContent = "";
-}
+// Funcția principală
+async function loadRandomHouse() {
+    console.log("🔵 Buton apăsat: încărcare House random");
 
-async function loadHouses() {
-    console.log("🔵 Buton apăsat – pornire încărcare Case");
-    clearError();
-    housesContainer.innerHTML = "";
+    // Curățăm datele vechi
+    houseTableBody.innerHTML = "";
+    houseImage.src = "";
+    houseImage.alt = "Se încarcă imaginea House-ului...";
 
-    const apiUrl = "https://anapioficeandfire.com/api/houses?page=1&pageSize=20";
+    // Generăm un ID random
+    const randomId = Math.floor(Math.random() * MAX_HOUSES) + 1;
+    const apiUrl = `https://anapioficeandfire.com/api/houses/${randomId}`;
+
+    console.log("📡 Cerere trimisă către API:", apiUrl);
 
     try {
-        console.log("📡 Cerere trimisă către API:", apiUrl);
-
         const response = await fetch(apiUrl);
 
         console.log("📥 Răspuns primit:", response.status);
@@ -33,41 +33,67 @@ async function loadHouses() {
             throw new Error(`Eroare HTTP: ${response.status}`);
         }
 
-        const houses = await response.json();
-        console.log("📦 Date primite:", houses);
+        const house = await response.json();
+        console.log("📦 Date House primite:", house);
 
-        if (houses.length === 0) {
-            throw new Error("Nu au fost găsite Case");
-        }
-
-        renderHouses(houses);
-
-        console.log("✅ Case afișate cu succes");
+        populateHouse(house);
 
     } catch (error) {
-        console.error("❌ Eroare la încărcarea Caselor:", error);
-        showError("Eroare la încărcarea Caselor. Verifică consola pentru detalii.");
+        console.error("❌ Eroare la fetch House:", error);
+        alert("Eroare: API-ul nu a răspuns sau datele nu au putut fi încărcate.");
     }
 }
 
-function renderHouses(houses) {
-    console.log("🧩 Renderizare Case...");
+// Populează UI-ul cu datele primite
+function populateHouse(house) {
+    console.log("🧩 Populare date House în UI");
 
-    houses.forEach((house, index) => {
-        console.log(`➡️ Randare Casa #${index + 1}:`, house.name);
+    // Imagine House (placeholder dinamic)
+    const houseName = house.name || "House necunoscut";
+    houseImage.src = `https://via.placeholder.com/600x300?text=${encodeURIComponent(houseName)}`;
+    houseImage.alt = houseName;
 
-        const card = document.createElement("div");
-        card.className = "card";
+    // Rând 1 – Nume House
+    addTableRow("Nume House", house.name || "N/A");
 
-        card.innerHTML = `
-            <h3>${house.name || "Nume necunoscut"}</h3>
-            <p><strong>Regiune:</strong> ${house.region || "N/A"}</p>
-            <p><strong>Cuvinte:</strong> ${house.words || "N/A"}</p>
-            <p><strong>Fondată:</strong> ${house.founded || "N/A"}</p>
-        `;
+    // Rând 2 – Regiune
+    addTableRow("Regiune", house.region || "N/A");
 
-        housesContainer.appendChild(card);
-    });
+    // Rând 3 – Cuvinte (Words)
+    addTableRow("Deviză", house.words || "N/A");
 
-    console.log("🏁 Renderizare completă");
+    // Rând 4 – Fondată
+    addTableRow("Fondată", house.founded || "N/A");
+
+    // Rând 5 – Lord curent
+    addTableRow("Lord Curent", house.currentLord || "N/A");
+
+    console.log("✅ UI populat cu succes");
 }
+
+// Funcție utilitară pentru tabel
+function addTableRow(label, value) {
+    const row = document.createElement("tr");
+
+    const nameCell = document.createElement("td");
+    nameCell.textContent = label;
+
+    const valueCell = document.createElement("td");
+    valueCell.textContent = value;
+
+    row.appendChild(nameCell);
+    row.appendChild(valueCell);
+    houseTableBody.appendChild(row);
+}
+function getHouseImageUrl(houseName) {
+  const mapping = {
+    "House Stark": "https://example.com/stark-sigil.png",
+    "House Lannister": "https://example.com/lannister-sigil.png",
+    "House Baratheon": "https://example.com/baratheon-sigil.png",
+    "House Targaryen": "https://example.com/targaryen-sigil.png",
+    // ... alte case
+  };
+  return mapping[houseName] || "default-house-image.png";
+}
+houseImage.src = getHouseImageUrl(house.name);
+houseImage.alt = house.name;

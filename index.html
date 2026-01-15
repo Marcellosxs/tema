@@ -1,24 +1,61 @@
-<!DOCTYPE html>
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
-    <title>GoT Houses Dashboard</title>
+    <title>Game of Thrones – Random House</title>
+
+    <!-- Legare corectă CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <aside class="sidebar">
-        <h2>GoT Dashboard</h2>
-        <button id="loadHousesBtn">🏰 Încarcă Case</button>
-    </aside>
+    <!-- Aplicația principală -->
+    <div id="app">
 
-    <main class="content">
-        <h1>Game of Thrones Houses</h1>
+        <!-- Header -->
+        <header>
+            <h1>Game of Thrones – Random House</h1>
+        </header>
 
-        <div id="alert" class="alert hidden"></div>
+        <!-- Secțiune imagine House -->
+        <section id="house-image-section">
+            <h2>House</h2>
 
-        <div id="housesContainer" class="grid"></div>
-    </main>
+            <div id="house-image-container">
+                <img
+                    id="house-image"
+                    src=""
+                    alt="Imagine House"
+                >
+            </div>
+        </section>
 
+        <!-- Secțiune informații House -->
+        <section id="house-info-section">
+            <h2>Informații House</h2>
+
+            <table id="house-table">
+                <thead>
+                    <tr>
+                        
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Populat din script.js -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Acțiuni -->
+        <section id="actions">
+            <button id="load-house-btn">
+                Încarcă un House nou
+            </button>
+        </section>
+
+    </div>
+
+    <!-- Legare corectă JavaScript (LA FINAL!) -->
     <script src="script.js"></script>
 </body>
+</html>
