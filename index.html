@@ -2,20 +2,23 @@
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
-    <title>Game of Thrones – Personaj Random</title>
+    <title>GoT Houses Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="card">
-        <h1>Game of Thrones</h1>
-        <p>Apasă butonul pentru un personaj random</p>
+    <aside class="sidebar">
+        <h2>GoT Dashboard</h2>
+        <button id="loadHousesBtn">🏰 Încarcă Case</button>
+    </aside>
 
-        <button id="randomBtn">🎲 Personaj Random</button>
+    <main class="content">
+        <h1>Game of Thrones Houses</h1>
 
-        <div class="character-info" id="characterInfo"></div>
-    </div>
+        <div id="alert" class="alert hidden"></div>
+
+        <div id="housesContainer" class="grid"></div>
+    </main>
 
     <script src="script.js"></script>
 </body>
-</html>
